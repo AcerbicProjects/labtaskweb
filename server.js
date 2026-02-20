@@ -7,9 +7,11 @@ dotenv.config();
 connectDB();
 
 const app = express();
+const upload = require('multer')();
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(upload.none()); // Parse multipart/form-data (text fields only)
 app.use(express.static('public'));
 
 app.get('/', (req, res) => {

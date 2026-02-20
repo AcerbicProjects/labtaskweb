@@ -1,12 +1,18 @@
 {
     "info": {
-        "_postman_id": "freshtrack-plus-id",
-        "name": "FreshTrack+ API",
+        "_postman_id": "freshtrack-plus-id-form-data",
+        "name": "FreshTrack+ API (Form Data)",
         "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
     },
+    "variable": [
+        {
+            "key": "userId",
+            "value": ""
+        }
+    ],
     "item": [
         {
-            "name": "1. Seed Data",
+            "name": "1. Seed Data (Run First)",
             "request": {
                 "method": "POST",
                 "header": [],
@@ -26,7 +32,150 @@
             "response": []
         },
         {
-            "name": "2. Run Analytics (Waste & Donation)",
+            "name": "2. Login User (Form Data)",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "pm.collectionVariables.set(\"userId\", jsonData._id);",
+                            "console.log(\"User ID saved: \" + jsonData._id);"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "name",
+                            "value": "Demo User",
+                            "type": "text"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "http://localhost:5000/api/login",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "api",
+                        "login"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "3. Get All Users",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:5000/api/users",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "api",
+                        "users"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "4. Get Grocery Items",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:5000/api/grocery-items",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "api",
+                        "grocery-items"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "5. Get Waste Logs",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:5000/api/waste-logs",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "api",
+                        "waste-logs"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "6. Get Nutrition Info",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:5000/api/nutrition-info",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "api",
+                        "nutrition-info"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "7. Get Meals",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:5000/api/meals",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "5000",
+                    "path": [
+                        "api",
+                        "meals"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "8. Run Analytics",
             "request": {
                 "method": "POST",
                 "header": [],
@@ -46,7 +195,7 @@
             "response": []
         },
         {
-            "name": "3. Generate Meal Plan",
+            "name": "9. Generate Meal Plan",
             "request": {
                 "method": "POST",
                 "header": [
@@ -58,7 +207,7 @@
                 ],
                 "body": {
                     "mode": "raw",
-                    "raw": "{\n    \"userId\": \"REPLACE_WITH_USER_ID_FROM_SEED_RESPONSE\",\n    \"targetDate\": \"2023-10-27\"\n}"
+                    "raw": "{\n    \"userId\": \"{{userId}}\",\n    \"targetDate\": \"2023-10-27\"\n}"
                 },
                 "url": {
                     "raw": "http://localhost:5000/api/meal-plan",
