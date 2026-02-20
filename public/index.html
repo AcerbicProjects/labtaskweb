@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshTrackPlus - Smart Food Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <div id="signInOverlay" class="sign-in-overlay">
+        <div class="sign-in-card">
+            <h1>Welcome Back</h1>
+            <p>Enter your username to access your kitchen.</p>
+            <input type="text" id="usernameInput" placeholder="Enter username (e.g., Jane Doe)" class="input-field">
+            <button id="signInBtn" class="btn btn-primary full-width">Sign In</button>
+
+            <div class="divider" style="margin: 1.5rem 0; border-top: 1px solid rgba(255,255,255,0.1);"></div>
+            <button id="seedBtn" class="btn btn-outline full-width">Initialize / Seed Data</button>
+            <p class="hint">New here? Initialize data to create a demo user.</p>
+        </div>
+    </div>
+
+    <header id="mainHeader" style="display: none;">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">🥗</span>
+                <h1>FreshTrack<span class="highlight">Plus</span></h1>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+                <button class="nav-btn" data-view="inventory">Inventory</button>
+                <button class="nav-btn" data-view="waste">Waste Logs</button>
+                <button class="nav-btn" data-view="meals">Meal History</button>
+                <button class="nav-btn" data-view="profile">Profile</button>
+            </nav>
+            <div class="user-info" id="userInfo">
+                Logged in as <span id="userName">User</span>
+                <button id="logoutBtn" class="btn-text">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard View -->
+        <div id="dashboardView" class="view-section">
+            <section class="hero-section">
+                <h2>Optimize Your Kitchen</h2>
+                <p>Reduce waste, save money, and eat healthier with AI-powered analytics and meal planning.</p>
+            </section>
+
+            <section class="dashboard-grid" id="dashboard" style="display: none; opacity: 0;">
+
+                <!-- Analytics Card -->
+                <div class="card analytics-card">
+                    <div class="card-header">
+                        <h3>📊 Waste Analytics</h3>
+                        <button id="analyticsBtn" class="btn btn-sm btn-outline">Run Check</button>
+                    </div>
+                    <div class="card-body" id="analyticsResult">
+                        <p class="placeholder-text">Run analytics to detect expired items and donation opportunities.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Meal Plan Card -->
+                <div class="card meal-plan-card">
+                    <div class="card-header">
+                        <h3>🍽️ Smart Meal Plan</h3>
+                        <button id="mealPlanBtn" class="btn btn-sm btn-outline">Generate Plan</button>
+                    </div>
+                    <div class="card-body" id="mealPlanResult">
+                        <p class="placeholder-text">Generate a nutrition-optimized meal plan based on your inventory.
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <!-- Inventory View -->
+        <div id="inventoryView" class="view-section" style="display: none;">
+            <h2>Inventory</h2>
+            <div class="table-container">
+                <table class="data-table" id="inventoryTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Waste View -->
+        <div id="wasteView" class="view-section" style="display: none;">
+            <h2>Waste Logs</h2>
+            <div class="table-container">
+                <table class="data-table" id="wasteTable">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Reason</th>
+                            <th>Quantity Wasted</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Meals View -->
+        <div id="mealsView" class="view-section" style="display: none;">
+            <h2>Meal History</h2>
+            <div class="table-container">
+                <table class="data-table" id="mealsTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Calories</th>
+                            <th>Planned Date</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Profile View -->
+        <div id="profileView" class="view-section" style="display: none;">
+            <h2>User Profile</h2>
+            <div class="card profile-card" id="profileCard">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
